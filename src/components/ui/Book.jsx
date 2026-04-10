@@ -22,7 +22,7 @@ const Book = ({ book }) => {
     };
     // cleanup function to clear the timer if the component unmounts before the image loads
     return () => timer ? clearTimeout(timer) : null;
-  }, []);
+  }, [book.url]);
 
   return (
     <div className="book">

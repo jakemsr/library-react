@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from 'react-router-dom';
-import React from "react";
+import React, { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import Rating from "../components/ui/Rating";
 import Price from "../components/ui/Price";
@@ -11,6 +11,10 @@ const IndividualBook = ({ books, addToCart, cart }) => {
   const book = books.find((book) => book.id === Number(id));
 
   const bookInCart = cart.find((b) => b.id === book.id);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0})
+  },[id]);
 
   return (
     <div id="books">
